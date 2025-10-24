@@ -1,0 +1,53 @@
+﻿@model NguyenThiGiang_231230754_de02.Models.HvtCatalog
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>HvtCatalog</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="NTGCreate">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="HvtCateName" class="control-label"></label>
+                <input asp-for="HvtCateName" class="form-control" />
+                <span asp-validation-for="HvtCateName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HvtCatePrice" class="control-label"></label>
+                <input asp-for="HvtCatePrice" class="form-control" />
+                <span asp-validation-for="HvtCatePrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HvtCateQty" class="control-label"></label>
+                <input asp-for="HvtCateQty" class="form-control" />
+                <span asp-validation-for="HvtCateQty" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HvtPicture" class="control-label"></label>
+                <input asp-for="HvtPicture" class="form-control" />
+                <span asp-validation-for="HvtPicture" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HvtCateActive" /> @Html.DisplayNameFor(model => model.HvtCateActive)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="NTGIndex">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

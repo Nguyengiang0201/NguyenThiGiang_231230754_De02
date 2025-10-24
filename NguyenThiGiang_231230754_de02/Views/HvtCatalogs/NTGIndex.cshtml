@@ -1,0 +1,55 @@
+﻿@model IEnumerable<NguyenThiGiang_231230754_de02.Models.HvtCatalog>
+
+@{
+    ViewData["Title"] = "Danh sách HvtCatalog";
+}
+
+<h1>Danh sách HvtCatalog</h1>
+
+<p>
+    <a asp-action="NTGCreate" class="btn btn-primary">+ Thêm mới</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.HvtCateName)</th>
+            <th>@Html.DisplayNameFor(model => model.HvtCatePrice)</th>
+            <th>@Html.DisplayNameFor(model => model.HvtCateQty)</th>
+            <th>Thành tiền</th>
+            <th>@Html.DisplayNameFor(model => model.HvtPicture)</th>
+            <th>Trạng thái</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HvtCateName</td>
+                <td>@item.HvtCatePrice</td>
+                <td>@item.HvtCateQty</td>
+                <td>@(item.HvtCatePrice * item.HvtCateQty)</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.HvtPicture))
+                    {
+                        <img src="~/Images/@item.HvtPicture" alt="@item.HvtCateName" width="100" style="border-radius:10px" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Không có ảnh</span>
+                    }
+                </td>
+
+                <td>
+                    @(item.HvtCateActive ? "Active" : "Non-Active")
+                </td>
+                <td>
+                    <a asp-action="NTGDetails" asp-route-id="@item.HvtId" class="btn btn-info btn-sm">Xem</a>
+                    <a asp-action="NTGEdit" asp-route-id="@item.HvtId" class="btn btn-warning btn-sm">Sửa</a>
+                    <a asp-action="NTGDelete" asp-route-id="@item.HvtId" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
